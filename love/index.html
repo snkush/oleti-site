@@ -59,7 +59,7 @@ footer a:hover{color:var(--red)}
 .drops button{background:var(--paper);color:var(--ink);border:1px solid var(--paper);padding:12px 20px;font:inherit;font-size:11px;letter-spacing:.16em;text-transform:uppercase;cursor:pointer;transition:background .2s,color .2s}
 .drops button:hover{background:transparent;color:var(--paper)}
 .drops small{display:block;margin-top:12px;font-size:10px;line-height:1.6;color:rgba(237,233,225,.6)}
-.drops .ok{display:none;margin-top:12px;font-size:12px;color:var(--paper)}
+.drops form{transition:opacity .28s,transform .28s}.drops form.sent{opacity:0;transform:translateY(-6px)}.drops .ok{display:none;align-items:center;gap:14px;margin-top:4px}.drops .ok.on{display:flex;animation:dropsIn .45s cubic-bezier(.2,.8,.2,1) both}.drops .ok svg{flex:0 0 44px;width:44px;height:44px}.drops .ok circle{fill:none;stroke:var(--paper);stroke-width:2;stroke-dasharray:126;stroke-dashoffset:126;animation:dropsDraw .6s .1s ease-out forwards}.drops .ok path{fill:none;stroke:var(--paper);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:30;stroke-dashoffset:30;animation:dropsDraw .35s .6s ease-out forwards}.drops .ok b{display:block;font-family:var(--d);font-weight:400;font-size:22px;line-height:1.05;letter-spacing:.01em;text-transform:uppercase}.drops .ok span{display:block;margin-top:4px;font-size:12px;line-height:1.6;color:rgba(237,233,225,.78)}.drops{transition:border-color .8s}.drops.done{border-color:color-mix(in srgb,var(--paper) 55%,transparent)}@keyframes dropsDraw{to{stroke-dashoffset:0}}@keyframes dropsIn{from{opacity:0;transform:translateY(8px)}}@media (prefers-reduced-motion:reduce){.drops .ok circle,.drops .ok path{animation:none;stroke-dashoffset:0}.drops .ok.on,.drops form{animation:none;transition:none}}
 </style>
 </head>
 <body>
@@ -79,7 +79,7 @@ footer a:hover{color:var(--red)}
     <p class="drops-t">Accès en avant-première aux drops</p>
     <p class="drops-s">Nouveaux sons, exclus Kloud, clips : suis Oleti pour les recevoir en premier.</p>
     
-    
+    <div class="ok" role="status"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="20"/><path d="M14 22.5l5.5 5.5L30.5 17"/></svg><p><b>Bienvenue dans l'équipe</b><span>Mail de bienvenue en route : regarde ta boîte (et les spams).</span></p></div>
     
   </div></div>
   <footer>
@@ -88,10 +88,10 @@ footer a:hover{color:var(--red)}
   </footer>
 </main>
 <script>
-document.querySelectorAll('.dropsForm').forEach(function(f){f.addEventListener('submit',function(e){e.preventDefault();var b=f.querySelector('button');b.disabled=true;
+document.querySelectorAll('.dropsForm').forEach(function(f){f.addEventListener('submit',function(e){e.preventDefault();var b=f.querySelector('button');b.disabled=true;b.dataset.t=b.textContent;b.textContent='Envoi…';var em=f.querySelector('[name=email]');if(em&&em.value)fetch('https://b58e6caa.sibforms.com/serve/MUIFALhttqKd5m_sD7U_3bT2IyA2vjk_MPzPlC69ImDJsf1NLMlYSDvIh_iIsSFpKZWsXyEIzeVCbA0jhz1UtMnWnCmUEhTVgtJT5o3a86XVqTDpubhkC5jdap5Ie-B8mynqTZADB3W2RAqcjm5XhwzVqY28bdf590HbdENAsvY8eIkEGQ-nkHOn5IUNhD6t1ar00ZIKbHQeHBXfXg==',{method:'POST',mode:'no-cors',keepalive:true,body:new URLSearchParams({EMAIL:em.value,email_address_check:'',locale:'fr',html_type:'simple'})}).catch(function(){});
 fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(f)).toString()})
-.then(function(r){if(!r.ok)throw 0;f.style.display='none';f.parentNode.querySelector('.ok').style.display='block'})
-.catch(function(){b.disabled=false;alert("Erreur d'envoi, réessaie ou écris à lelabelsnk@gmail.com")})})});
+.then(function(r){if(!r.ok)throw 0;var o=f.parentNode.querySelector('.ok');f.classList.add('sent');setTimeout(function(){f.style.display='none';o.classList.add('on');f.parentNode.classList.add('done')},280)})
+.catch(function(){b.disabled=false;b.textContent=b.dataset.t;alert("Erreur d'envoi, réessaie ou écris à lelabelsnk@gmail.com")})})});
 </script>
 </body>
 </html>
